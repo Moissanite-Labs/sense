@@ -1,6 +1,6 @@
 # Host Contention Control Sentinel (`silisense.contention`)
 
-`silisense.contention` implements process, GPU-application, and power-source control-variable telemetry, canonical receipt binding, and pure-$\mathbb{Q}$ contention-band stratification (addressing [`Moissanite-Labs/silikernels#7`](https://github.com/Moissanite-Labs/silikernels/issues/7)).
+`silisense.contention` implements process, GPU-application, and power-source control-variable telemetry, canonical receipt binding, and pure-$\mathbb{Q}$ contention-band stratification (addressing [`Moissanite-Labs/kernels#7`](https://github.com/Moissanite-Labs/kernels/issues/7)).
 
 ## Architecture (5-Part Control-Variable Contract)
 
