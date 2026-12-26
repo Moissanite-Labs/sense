@@ -60,7 +60,7 @@ static int smc_read(io_connect_t conn, const char *k, float *fval, char type_out
     if (IOConnectCallStructMethod(conn, 2, &in, sizeof(in), &out, &olen) != KERN_SUCCESS || out.result != 0) return -2;
     memcpy(raw, out.bytes, 32);
     if (strcmp(type_out, "flt ") == 0 && sz == 4) {
-        uint32_t u = raw[0] | (raw[1]<<8) | (raw[2]<<16) | (raw[3]<<24);
+        uint32_t u = (uint32_t)raw[0] | ((uint32_t)raw[1]<<8) | ((uint32_t)raw[2]<<16) | ((uint32_t)raw[3]<<24);
         memcpy(fval, &u, 4);
         return 0;
     }
@@ -76,8 +76,10 @@ int main(void) {
     IOObjectRelease(svc);
 
     // Get #KEY count
-    float dummy = 0; char tp[5]; uint32_t sz = 0; uint8_t raw[32];
-    smc_read(conn, "#KEY", &dummy, tp, &sz, raw);
+    float dummy = 0; char tp[5] = {0}; uint32_t sz = 0; uint8_t raw[32] = {0};
+    if (smc_read(conn, "#KEY", &dummy, tp, &sz, raw) < 0) {
+        printf("Failed to read #KEY\n"); IOServiceClose(conn); return 1;
+    }
     uint32_t nkeys = ((uint32_t)raw[0]<<24) | ((uint32_t)raw[1]<<16) | ((uint32_t)raw[2]<<8) | raw[3];
     printf("Total SMC keys (#KEY): %u (type=%s sz=%u)\n", nkeys, tp, sz);
 

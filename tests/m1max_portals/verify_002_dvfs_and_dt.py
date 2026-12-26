@@ -121,7 +121,7 @@ def main():
         f1, v1 = p1[i] if i < len(p1) else (0, 0)
         s0 = p0_sram[i][1] if i < len(p0_sram) else -1
         s1 = p1_sram[i][1] if i < len(p1_sram) else -1
-        print(f"  P[{i:2d}]: P0={f0/1e6:7.2f}MHz {v0:4d}mV (SRAM {s0:4d}mV, d={s0-v0:+4d}) | P1={f1/1e6:7.2f}MHz {v1:4d}mV (SRAM {s1:4d}mV, d={s1-v1:+4d}) | P1-P0={v1-v0:+4d}mV")
+        print(f"  P[{i:2d}]: P0={65536000.0/f0 if f0 else 0:7.2f}MHz {v0:4d}mV (SRAM {s0:4d}mV, d={s0-v0:+4d}) | P1={65536000.0/f1 if f1 else 0:7.2f}MHz {v1:4d}mV (SRAM {s1:4d}mV, d={s1-v1:+4d}) | P1-P0={v1-v0:+4d}mV")
 
     if e_sram:
         print("\n--- E-cluster logic vs SRAM ---")

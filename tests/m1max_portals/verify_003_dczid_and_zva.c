@@ -92,16 +92,16 @@ int main(void) {
     printf("CNTFRQ_EL0 = %llu Hz, CNTVCT_EL0 = %llu\n", cntfrq, cntvct);
 
     // 5. host_basic_info.memory_size vs hw.memsize_usable vs hw.cachesize[0]
-    host_basic_info_data_t hbi;
+    host_basic_info_data_t hbi = {0};
     mach_msg_type_number_t count = HOST_BASIC_INFO_COUNT;
     kern_return_t kr = host_info(mach_host_self(), HOST_BASIC_INFO, (host_info_t)&hbi, &count);
     uint64_t memsize = 0, memsize_usable = 0, cachesize[10] = {0};
     size_t sz = sizeof(memsize);
-    sysctlbyname("hw.memsize", &memsize, &sz, NULL, 0);
+    if (kr != KERN_SUCCESS || sysctlbyname("hw.memsize", &memsize, &sz, NULL, 0) != 0) return 1;
     sz = sizeof(memsize_usable);
-    sysctlbyname("hw.memsize_usable", &memsize_usable, &sz, NULL, 0);
+    if (sysctlbyname("hw.memsize_usable", &memsize_usable, &sz, NULL, 0) != 0) return 1;
     sz = sizeof(cachesize);
-    sysctlbyname("hw.cachesize", cachesize, &sz, NULL, 0);
+    if (sysctlbyname("hw.cachesize", cachesize, &sz, NULL, 0) != 0) return 1;
     printf("host_basic_info (kr=%d): memory_size (u32)=%u (0x%08x), max_mem (u64)=%llu (0x%llx)\n",
            kr, hbi.memory_size, hbi.memory_size, (unsigned long long)hbi.max_mem, (unsigned long long)hbi.max_mem);
     printf("sysctl hw.memsize        = %llu (0x%llx)\n", memsize, memsize);

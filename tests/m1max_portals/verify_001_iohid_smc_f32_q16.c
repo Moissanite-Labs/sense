@@ -222,7 +222,7 @@ static void test_power_rails(io_connect_t smc) {
                     strcpy(match_s, "EXACT_BITS");
                     smc_matched_exact++;
                     f32_smc_count++;
-                } else if (fabsf(f32_from_fval - smc_f32) < 0.05f && fabsf(fval) > 100.0) {
+                } else if (fabs((double)f32_from_fval - (double)smc_f32) < 0.05 && fabs(fval) > 100.0) {
                     strcpy(match_s, "LIVE_F32");
                     f32_smc_count++;
                 } else if (fabs(fval - (double)smc_f32) < 0.05) {
