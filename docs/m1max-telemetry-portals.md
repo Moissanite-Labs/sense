@@ -27,8 +27,8 @@ All claims are split into **Part E (`exact`)** (deterministic bits/tables/comman
 
 1. **`AppleSMC` (`IOServiceOpen` `kr=0`)**
    - Exposes `2,216` to `2,253` keys (`857` live floats): `238` temperatures, `68` powers (`PSTR`, `PPBR`, `PHPC`, `PHPS`, `PMVC`, `PSVR`), `57` voltages (`VC10..53`, `VP*`, `VR*`), `58` currents, `2` fans (`F0Mn=F1Mn=1499`, `F0Mx=5348`, `F1Mx=5776`).
-   - **Preliminary cadence observation (pending dedicated verifier audit, Part I `E1`):** Fast 30 Hz baseline capture shows SMC keys refreshing at **1.000 Hz**, phase-staggered by subsystem (`PSTR/TPD0/B0AC` at `0 ms`, `VC10/VC11` at `+500 ms`, `Tp00..02/VP0b` at `+567 ms`, `Tg04/Tg05` at `+600 ms`). Do not mistake this RTOS scheduler phase for physical thermal/power lag.
-   - `VC10` (`0.572-0.968 V`) and `VC11` (`0.767-1.071 V`) track live P-cluster logic (`596-962 mV`) and SRAM (`768-1068 mV`). `VP0b`/`VP2b` quantize to `3/8192 V` (`1.5 V / 4096` 12-bit ADC). `Tp01 - Tp00 = +8.9960 C` is a fixed offset like `Tg05 - Tg04 = +9.2000 C`.
+   - **Verified (`V011`, Part E/I split):** 100 Hz read-only polling confirms every live SMC key refreshes at **1.000 Hz** (`1000 ± 5 ms`), phase-staggered by subsystem relative to `PSTR` (`0.0 ms`): `VC10/VC11` (`+517.5 ms`), `Tp00..02` (`+571.1 ms`), `VP0b/VP2b` (`+597.2 ms`), `Tg04/Tg05` (`+635.1 ms`). Do not mistake this RTOS scheduler phase for physical thermal/power lag.
+   - `VC10` (`0.572-0.968 V`) and `VC11` (`0.767-1.071 V`) track live P-cluster logic (`596-962 mV`) and SRAM (`768-1068 mV`). `VP*b` (`1.5 V` range) and `VP1l/2l/3b/3l` (`5.0 V` range) quantize to **`floor(k * FS / 4095 * 65536) / 65536`** (`32/32` and `4/4` bit-exact; `4096` denominator failed with `0/32` and `1/4`). `Tp01 - Tp00 = +8.9960 C` is a cool-idle floor (`[+8.996..+10.235 C]` across 10 live ticks, **not** a rigid lock like `Tg05 - Tg04 = +9.200001 C`).
 2. **`libIOReport.dylib` (`10,013` live channels across `1,043` groups/subgroups)**
    - Subscribe to targeted groups (`IOReportCopyChannelsInGroup`, `<2 ms`), NOT `IOReportCopyAllChannels` (`~98 ms`).
    - Key live groups:
@@ -71,5 +71,5 @@ Linux CI runs the existing pure-stdlib SiliSense suite unchanged; the macOS repr
 
 ## 4. Disclosure
 
-- Hardware measurements, binary decoders, clean-room verifiers, and this write-up were produced by an agentic expedition swarm with human oversight on a single Apple M1 Max (`MacBookPro18,2`).
+- Hardware measurements, binary decoders, clean-room verifiers, and this write-up were produced by an agentic hardware characterization swarm with human oversight on a single Apple M1 Max (`MacBookPro18,2`).
 - Single-die binning values (e.g., exact P0/P1 voltages, GPU quadrant voltages, `Ta06`/`Ta0E` offsets, fan caps) are specific to this die and chassis (`Part I: E3_REIMPLEMENTED` on this host, not yet replicated across other M1 Max dies).

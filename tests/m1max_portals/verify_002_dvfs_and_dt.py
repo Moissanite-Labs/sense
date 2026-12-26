@@ -26,7 +26,8 @@ def walk_tree(node, path="", out=None):
     return out
 
 def decode_u32_pairs(blob):
-    assert len(blob) % 8 == 0, f"len={len(blob)}"
+    if len(blob) % 8 != 0:
+        raise ValueError(f"len={len(blob)}")
     return [struct.unpack_from("<II", blob, i) for i in range(0, len(blob), 8)]
 
 def check_dac_step(v_mv):
@@ -55,7 +56,8 @@ def main():
 
     print("=== 1. PMGR DVFS Voltage-States Raw Binary Audit ===")
     pmgr_nodes = by_name.get("pmgr", [])
-    assert len(pmgr_nodes) == 1, f"expected 1 pmgr, got {len(pmgr_nodes)}"
+    if len(pmgr_nodes) != 1:
+        raise ValueError(f"expected 1 pmgr, got {len(pmgr_nodes)}")
     pmgr_path, pmgr = pmgr_nodes[0]
     print(f"pmgr path: {pmgr_path}")
 
