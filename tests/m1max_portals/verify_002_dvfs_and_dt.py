@@ -121,7 +121,9 @@ def main():
         f1, v1 = p1[i] if i < len(p1) else (0, 0)
         s0 = p0_sram[i][1] if i < len(p0_sram) else -1
         s1 = p1_sram[i][1] if i < len(p1_sram) else -1
-        print(f"  P[{i:2d}]: P0={65536000.0/f0 if f0 else 0:7.2f}MHz {v0:4d}mV (SRAM {s0:4d}mV, d={s0-v0:+4d}) | P1={65536000.0/f1 if f1 else 0:7.2f}MHz {v1:4d}mV (SRAM {s1:4d}mV, d={s1-v1:+4d}) | P1-P0={v1-v0:+4d}mV")
+        m0 = 65536000.0 / f0 if f0 else 0.0
+        m1 = 65536000.0 / f1 if f1 else 0.0
+        print(f"  P[{i:2d}]: P0={m0:7.2f}MHz {v0:4d}mV (SRAM {s0:4d}mV, d={s0-v0:+4d}) | P1={m1:7.2f}MHz {v1:4d}mV (SRAM {s1:4d}mV, d={s1-v1:+4d}) | P1-P0={v1-v0:+4d}mV")
 
     if e_sram:
         print("\n--- E-cluster logic vs SRAM ---")
@@ -187,10 +189,14 @@ def main():
     print(f"Values: {all_v_pmgr}")
     # Null control: what fraction of random integers in [400..1100] match floor(k*3.125)?
     # Density of floor(k*3.125) is 8/25 = 32%!
+    import math
     null_hits = sum(1 for v in range(400, 1101) if check_dac_step(v)[0])
     null_p = null_hits / (1101 - 400)
+    hyper_p = math.comb(null_hits, ok_cnt) / math.comb(701, ok_cnt) if ok_cnt <= null_hits else 0.0
     print(f"Null control: density of floor(k*3.125) in [400..1100] is {null_hits}/701 = {null_p:.4f}")
-    print(f"Chance of {ok_cnt}/{len(all_v_pmgr)} random matches: {null_p**ok_cnt:.3e}")
+    print(f"Chance of {ok_cnt}/{len(all_v_pmgr)} matches: iid={null_p**ok_cnt:.3e}, exact_hypergeometric={hyper_p:.3e}")
+    if bad:
+        sys.exit(2)
 
     print("\n=== 2. P-core L2 Cache Size: IODeviceTree vs sysctl ===")
     for p, n in nodes:

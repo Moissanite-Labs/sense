@@ -58,20 +58,27 @@ All claims are split into **Part E (`exact`)** (deterministic bits/tables/comman
 
 ---
 
-## 3. Preliminary High-Rate ZOH & SLC DSID Findings (Pending Independent Audit, Part I `E1`)
+## 3. Clean-Room Verified High-Rate ZOH, `V011b` Seqlock, & `V013`-`V020` Upgrades (`AUDIT_LOG.md`)
 
-1. **Breaking NVML's `~10 Hz` ZOH ceiling (`04_sensors_physical_world`):**
-   - `IOReport` **`AMC Stats`** (`PCPU0 RD`, `GFX RD`) and **`CPU/GPU Stats`**: update continuously on every poll (**`>= 440.3 Hz`**, `2.21 ms` poll-limited, `1499/1499` changed; **>44x faster than NVML**).
-   - `IOReport` **`GPU Energy (nJ)`**: updates at **`120.4 Hz`** (`p50 = 8.78 ms`, matching `sgx` `gpu-power-sample-period = 8 ms`; **12x faster than NVML**).
-   - `IOHID` **`PMU tdie0`** (`evType=15`): reads on-demand at **`>= 30 Hz`** (`123/149` polls changed, `1.04 ms`/poll), bypassing `AppleSMC`'s `1.000 Hz` cache (`TD00..24` display sensors refresh at `6.000 s`).
-   - E-core `QOS_CLASS_BACKGROUND` `IOReport` polling added **0% slowdown/jitter** on 1,000 fixed P-core compute blocks (`247.9` vs `255.4 us` null).
-2. **`AMC Stats / DSID Group Stats` Rosetta Stone & `64 B` GPU Beat Trap (`01_topology_ioreg` Round 2):**
-   - **`Group 0`** = CPU (`PCPU0+PCPU1+ECPU`); **`Group 11`** = `ANE0` (exact `128 B/count`, `99.76%` `ANE0 WR` SLC absorption); **`Group 16`** = `DISP0` (100% SLC bypass, `0` hits in `9/9` captures).
-   - **`Group 13`** = `AGX GPU` (`GFX+GFX1`, both `Shared` and `Private`). **Counter trap:** GPU issues **64 B read beats** into **128 B SLC lines**, so cold 128 MB DRAM streaming logs 1 Miss + 1 Hit per fill (deceptive `50.10%` naive hit rate). Corrected formula: **`1 - (2*M_13) / (H_13 + M_13)`**.
-3. **Thermal & Power Highlights (`04_sensors_physical_world`):**
-   - Shared AMX coprocessor diodes located at `Tp08/09/0A` (`PACC0`, `3.64x` vs `P8`) and `Tp0S/0T/0U` (`PACC1`, `3.50x`, peak `114.7 C`).
+1. **Breaking NVML's `~10 Hz` ZOH ceiling (`V020`, VERIFIED):**
+   - `IOReport` **`AMC Stats`**: **`1,215.1 Hz`** (`0.82 ms` poll-limited, `397/399` changed; **>121x faster than NVML**).
+   - `IOReport` **`GPU Energy (nJ)`**: **`120.4 Hz`** (`p50 = 8.78 ms`, matching `sgx` `gpu-power-sample-period = 8 ms`; **12x faster than NVML**).
+   - `IOHID` **`PMU tdie0`** (`evType=15`): **`33.0 Hz`** (bypassing `AppleSMC`'s `1.000 Hz` cache; `TD00..24` display sensors refresh at `6.000 s`).
+   - Dark-silicon `ANE1` verified under live `ANE0` load (`Ta06 = 56.82 C` while `Ta0E = 10.80700 C` frozen).
+2. **`V011b` Seqlock Resolution (VERIFIED):**
+   - Bracketed seqlock `Tp00 -> Tp01 -> Tp00` (`720/720` clean samples) proved **`Tp01 - Tp00 = +8.99600 C` (`spread = 0.000004 C`)** is a rigid clone just like `Tg05 - Tg04 = +9.20000 C`; the rare 1-sample departure occurs on the `1.000 Hz` SMC latch tick. **Seqlocking is mandatory when differencing paired SMC keys.**
+3. **`AMC Stats / DSID Group Stats` Rosetta Stone & `64 B` GPU Beat Trap (`V018`, VERIFIED):**
+   - **`Group 0`** = CPU (`PCPU0+PCPU1+ECPU`); **`Group 11`** = `ANE0` (exact `128 B/count`, `99.76%` `ANE0 WR` SLC absorption); **`Group 16`** = `DISP0` (`H = 0` in all captures, 100% SLC bypass).
+   - **`Group 13`** = `AGX GPU` (`GFX+GFX1`, both `Shared` and `Private`). **Verified counter trap:** GPU issues **64 B read beats** into **128 B SLC lines** (`(H+M)*64 / fab = 0.9984`, `M*128 / DCS = 1.0009`). On cold DRAM streaming, naive `H/(H+M)` reads **`50.19%`**; corrected formula **`1 - (2*M_13) / (H_13 + M_13)`** gives **`0.39%`** (vs true `0.63%`).
+   - Also verified: `CLK019 == CLK020` (`0`-tick diff, GPU PLLs lockstep) and `recommendedMaxWorkingSetSize = 51.8400 GiB` / `maxBufferLength = 38.8800 GiB` (`V013`).
+4. **Additional Verified `V014`-`V017` Highlights:**
+   - `V014`: XNU `pthread_join()` QoS promotion trap (`1.292 -> 2.515 GHz`, max `3.057 GHz`); `E<->E` `64 B` vs `P<->E` `128 B` coherency sectors + two-tier `P<->P` `ldaddal` (`45 -> 15-24 -> 7.0 ns`).
+   - `V015`: Exact Firestorm **DMP 4 GiB VA-segment comparator** `(ptr >> 32) == (aop >> 32)` (fires `6/6` bits `26..31`, **100% silent `8/8` bits `32..39`**).
+   - `V016` (partial/repaired): `LDNP` SLC bypass verified (`3.17x` fewer DRAM misses), while 128 B-unrolled `8P LDP` (`119.5 GB/s`) matches `LDNP` (`121.7 GB/s`, `+1.8%`, not `+25%`).
+   - `V017` (Part E exact): `0 / 4,096` bit diffs across `P-AMX`, `E-AMX`, Metal `simdgroup_float8x8`, and `fmaf()` on ill-conditioned `64x64` SGEMM (`2,982 ULP` drift); GPU FP32 `DAZ=ON/FTZ=ON` vs FP16 subnormals preserved.
+5. **Thermal & Power Notes (preliminary, `04_sensors_physical_world`):**
+   - Shared AMX coprocessor diodes at `Tp08/09/0A` (`PACC0`, `3.64x` vs `P8`) and `Tp0S/0T/0U` (`PACC1`, `3.50x`, peak `114.7 C`).
    - Concurrent `GPU + AMX` pulls `82.90 W` total (`65.00 W` SoC; `GPU_nJ = 32.18 W`, `100.4%` of solo `32.04 W`) with `0` `SOCHOT0` and `0` `ADCLK_TRIG`.
-   - Non-atomic 1.000 Hz SMC read-tear explains rare `Tg0D-Tg0C` / `Tp` offset departures (`Tg0D - 9.2000 == next Tg0C` to `0.0000 C`).
 
 ## 4. Reproducers & Data in This PR
 

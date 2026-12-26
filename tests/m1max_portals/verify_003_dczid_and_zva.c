@@ -97,11 +97,12 @@ int main(void) {
     kern_return_t kr = host_info(mach_host_self(), HOST_BASIC_INFO, (host_info_t)&hbi, &count);
     uint64_t memsize = 0, memsize_usable = 0, cachesize[10] = {0};
     size_t sz = sizeof(memsize);
-    if (kr != KERN_SUCCESS || sysctlbyname("hw.memsize", &memsize, &sz, NULL, 0) != 0) return 1;
+    if (sysctlbyname("hw.memsize", &memsize, &sz, NULL, 0) != 0) { perror("hw.memsize"); return 1; }
     sz = sizeof(memsize_usable);
-    if (sysctlbyname("hw.memsize_usable", &memsize_usable, &sz, NULL, 0) != 0) return 1;
+    if (sysctlbyname("hw.memsize_usable", &memsize_usable, &sz, NULL, 0) != 0) { perror("hw.memsize_usable"); return 1; }
     sz = sizeof(cachesize);
-    if (sysctlbyname("hw.cachesize", cachesize, &sz, NULL, 0) != 0) return 1;
+    if (sysctlbyname("hw.cachesize", cachesize, &sz, NULL, 0) != 0) { perror("hw.cachesize"); return 1; }
+    if (kr != KERN_SUCCESS) { fprintf(stderr, "host_info failed: %d\n", kr); return 1; }
     printf("host_basic_info (kr=%d): memory_size (u32)=%u (0x%08x), max_mem (u64)=%llu (0x%llx)\n",
            kr, hbi.memory_size, hbi.memory_size, (unsigned long long)hbi.max_mem, (unsigned long long)hbi.max_mem);
     printf("sysctl hw.memsize        = %llu (0x%llx)\n", memsize, memsize);

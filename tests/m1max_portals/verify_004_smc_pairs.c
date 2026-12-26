@@ -60,7 +60,8 @@ static int smc_read(io_connect_t conn, const char *k, float *fval, char type_out
     if (IOConnectCallStructMethod(conn, 2, &in, sizeof(in), &out, &olen) != KERN_SUCCESS || out.result != 0) return -2;
     memcpy(raw, out.bytes, 32);
     if (strcmp(type_out, "flt ") == 0 && sz == 4) {
-        uint32_t u = (uint32_t)raw[0] | ((uint32_t)raw[1]<<8) | ((uint32_t)raw[2]<<16) | ((uint32_t)raw[3]<<24);
+        uint32_t u = (uint32_t)raw[0] | ((uint32_t)raw[1] << 8) |
+                     ((uint32_t)raw[2] << 16) | ((uint32_t)raw[3] << 24);
         memcpy(fval, &u, 4);
         return 0;
     }
@@ -77,10 +78,10 @@ int main(void) {
 
     // Get #KEY count
     float dummy = 0; char tp[5] = {0}; uint32_t sz = 0; uint8_t raw[32] = {0};
-    if (smc_read(conn, "#KEY", &dummy, tp, &sz, raw) < 0) {
-        printf("Failed to read #KEY\n"); IOServiceClose(conn); return 1;
+    if (smc_read(conn, "#KEY", &dummy, tp, &sz, raw) < 0 || sz < 4) {
+        fprintf(stderr, "Failed to read #KEY\n"); IOServiceClose(conn); return 1;
     }
-    uint32_t nkeys = ((uint32_t)raw[0]<<24) | ((uint32_t)raw[1]<<16) | ((uint32_t)raw[2]<<8) | raw[3];
+    uint32_t nkeys = ((uint32_t)raw[0]<<24) | ((uint32_t)raw[1]<<16) | ((uint32_t)raw[2]<<8) | (uint32_t)raw[3];
     printf("Total SMC keys (#KEY): %u (type=%s sz=%u)\n", nkeys, tp, sz);
 
     printf("\n--- All Tg* (GPU thermal) keys (2 samples, 200ms apart) ---\n");
@@ -100,12 +101,17 @@ int main(void) {
         if (smc_read(conn, tg_keys[i], &tg1[i], tp, &sz, raw) != 0) tg1[i] = NAN;
     }
     usleep(200000);
+    // Name-based pairing for known GPU sensor pairs (Tg04/05, Tg0C/0D, Tg0K/0L, Tg0S/0T)
     for (int i = 0; i < ntg; i++) {
         if (smc_read(conn, tg_keys[i], &tg2[i], tp, &sz, raw) != 0) tg2[i] = NAN;
         printf("  %s: t0=%9.4f C | t1=%9.4f C", tg_keys[i], tg1[i], tg2[i]);
-        if (i > 0 && i % 2 == 1) {
-            printf(" | pair(%s-%s): d0=%+9.5f C, d1=%+9.5f C",
-                   tg_keys[i], tg_keys[i-1], tg1[i]-tg1[i-1], tg2[i]-tg2[i-1]);
+        char prev_name[5] = { tg_keys[i][0], tg_keys[i][1], tg_keys[i][2], (char)(tg_keys[i][3] - 1), 0 };
+        for (int j = 0; j < ntg; j++) {
+            if (strcmp(tg_keys[j], prev_name) == 0 && (tg_keys[i][3] == '5' || tg_keys[i][3] == 'D' || tg_keys[i][3] == 'L' || tg_keys[i][3] == 'T')) {
+                printf(" | pair(%s-%s): d0=%+9.5f C, d1=%+9.5f C",
+                       tg_keys[i], tg_keys[j], tg1[i]-tg1[j], tg2[i]-tg2[j]);
+                break;
+            }
         }
         printf("\n");
     }

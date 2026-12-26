@@ -164,7 +164,7 @@ static void test_power_rails(io_connect_t smc) {
 
     for (CFIndex i = 0; i < cnt; i++) {
         IOHIDServiceClientRef svc = (IOHIDServiceClientRef)CFArrayGetValueAtIndex(svcs, i);
-        char prod[64], loc[64];
+        char prod[64];
         get_cfstr(svc, CFSTR("Product"), prod, sizeof(prod));
         int64_t usage = get_cfint(svc, CFSTR("PrimaryUsage"));
         int64_t locid = get_cfint(svc, CFSTR("LocationID"));
@@ -193,7 +193,12 @@ static void test_power_rails(io_connect_t smc) {
         CFRelease(ev);
 
         // Also test round(fval * 65536.0) as uint32 -> float32
-        int64_t q16_reconstructed = llround(fval * 65536.0);
+        double q16_scaled = fval * 65536.0;
+        if (!isfinite(q16_scaled) || q16_scaled < -2147483648.0 || q16_scaled > 2147483647.0) {
+            printf("%-24s | 0x%04llx | %-8s | (fval out of int32 range: %f)\n", prod, usage, smckey, fval);
+            continue;
+        }
+        int64_t q16_reconstructed = llround(q16_scaled);
         uint32_t u32_from_fval = (uint32_t)(int32_t)q16_reconstructed;
         float f32_from_fval = 0.0f;
         memcpy(&f32_from_fval, &u32_from_fval, 4);
@@ -222,7 +227,7 @@ static void test_power_rails(io_connect_t smc) {
                     strcpy(match_s, "EXACT_BITS");
                     smc_matched_exact++;
                     f32_smc_count++;
-                } else if (fabs((double)f32_from_fval - (double)smc_f32) < 0.05 && fabs(fval) > 100.0) {
+                } else if (fabsf(f32_from_fval - smc_f32) < 0.05f && fabs(fval) > 100.0) {
                     strcpy(match_s, "LIVE_F32");
                     f32_smc_count++;
                 } else if (fabs(fval - (double)smc_f32) < 0.05) {
@@ -299,13 +304,16 @@ static void test_tdie_quantization(void) {
     double *all_vals = calloc((size_t)ntdie * NSAMP, sizeof(double));
     int64_t *all_q16 = calloc((size_t)ntdie * NSAMP, sizeof(int64_t));
 
+    int *valid_cnt = calloc((size_t)ntdie, sizeof(int));
+
     for (int s = 0; s < NSAMP; s++) {
         for (int i = 0; i < ntdie; i++) {
             IOHIDEventRef ev = IOHIDServiceClientCopyEvent(tdies[i], 15, 0, 0);
             if (ev) {
                 double v = IOHIDEventGetFloatValue(ev, field15);
-                all_vals[i * NSAMP + s] = v;
-                all_q16[i * NSAMP + s] = llround(v * 65536.0);
+                int idx = valid_cnt[i]++;
+                all_vals[i * NSAMP + idx] = v;
+                all_q16[i * NSAMP + idx] = llround(v * 65536.0);
                 CFRelease(ev);
             }
         }
@@ -314,13 +322,18 @@ static void test_tdie_quantization(void) {
 
     // For each sensor, find unique values and consecutive unique diffs
     for (int i = 0; i < ntdie; i++) {
+        int nvalid = valid_cnt[i];
+        if (nvalid == 0) {
+            printf("%-20s | uniq=  0 | (all events NULL)\n", names[i]);
+            continue;
+        }
         double tmp[400];
-        memcpy(tmp, &all_vals[i * NSAMP], NSAMP * sizeof(double));
-        qsort(tmp, NSAMP, sizeof(double), cmp_double);
+        memcpy(tmp, &all_vals[i * NSAMP], (size_t)nvalid * sizeof(double));
+        qsort(tmp, (size_t)nvalid, sizeof(double), cmp_double);
 
         double uniq[400];
         int nu = 0;
-        for (int s = 0; s < NSAMP; s++) {
+        for (int s = 0; s < nvalid; s++) {
             if (nu == 0 || fabs(tmp[s] - uniq[nu - 1]) > 1e-9) {
                 uniq[nu++] = tmp[s];
             }
@@ -347,6 +360,7 @@ static void test_tdie_quantization(void) {
         }
     }
 
+    free(valid_cnt);
     free(all_vals);
     free(all_q16);
     CFRelease(svcs);
