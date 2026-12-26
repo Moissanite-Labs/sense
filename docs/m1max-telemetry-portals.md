@@ -58,7 +58,22 @@ All claims are split into **Part E (`exact`)** (deterministic bits/tables/comman
 
 ---
 
-## 3. Reproducers & Data in This PR
+## 3. Preliminary High-Rate ZOH & SLC DSID Findings (Pending Independent Audit, Part I `E1`)
+
+1. **Breaking NVML's `~10 Hz` ZOH ceiling (`04_sensors_physical_world`):**
+   - `IOReport` **`AMC Stats`** (`PCPU0 RD`, `GFX RD`) and **`CPU/GPU Stats`**: update continuously on every poll (**`>= 440.3 Hz`**, `2.21 ms` poll-limited, `1499/1499` changed; **>44x faster than NVML**).
+   - `IOReport` **`GPU Energy (nJ)`**: updates at **`120.4 Hz`** (`p50 = 8.78 ms`, matching `sgx` `gpu-power-sample-period = 8 ms`; **12x faster than NVML**).
+   - `IOHID` **`PMU tdie0`** (`evType=15`): reads on-demand at **`>= 30 Hz`** (`123/149` polls changed, `1.04 ms`/poll), bypassing `AppleSMC`'s `1.000 Hz` cache (`TD00..24` display sensors refresh at `6.000 s`).
+   - E-core `QOS_CLASS_BACKGROUND` `IOReport` polling added **0% slowdown/jitter** on 1,000 fixed P-core compute blocks (`247.9` vs `255.4 us` null).
+2. **`AMC Stats / DSID Group Stats` Rosetta Stone & `64 B` GPU Beat Trap (`01_topology_ioreg` Round 2):**
+   - **`Group 0`** = CPU (`PCPU0+PCPU1+ECPU`); **`Group 11`** = `ANE0` (exact `128 B/count`, `99.76%` `ANE0 WR` SLC absorption); **`Group 16`** = `DISP0` (100% SLC bypass, `0` hits in `9/9` captures).
+   - **`Group 13`** = `AGX GPU` (`GFX+GFX1`, both `Shared` and `Private`). **Counter trap:** GPU issues **64 B read beats** into **128 B SLC lines**, so cold 128 MB DRAM streaming logs 1 Miss + 1 Hit per fill (deceptive `50.10%` naive hit rate). Corrected formula: **`1 - (2*M_13) / (H_13 + M_13)`**.
+3. **Thermal & Power Highlights (`04_sensors_physical_world`):**
+   - Shared AMX coprocessor diodes located at `Tp08/09/0A` (`PACC0`, `3.64x` vs `P8`) and `Tp0S/0T/0U` (`PACC1`, `3.50x`, peak `114.7 C`).
+   - Concurrent `GPU + AMX` pulls `82.90 W` total (`65.00 W` SoC; `GPU_nJ = 32.18 W`, `100.4%` of solo `32.04 W`) with `0` `SOCHOT0` and `0` `ADCLK_TRIG`.
+   - Non-atomic 1.000 Hz SMC read-tear explains rare `Tg0D-Tg0C` / `Tp` offset departures (`Tg0D - 9.2000 == next Tg0C` to `0.0000 C`).
+
+## 4. Reproducers & Data in This PR
 
 All files in `tests/m1max_portals/` are checksummed in `tests/m1max_portals/SHA256SUMS`:
 - `verify_001_iohid_smc_f32_q16.c` (compile on macOS with `cc -O2 -framework CoreFoundation -framework IOKit`)
@@ -69,7 +84,7 @@ All files in `tests/m1max_portals/` are checksummed in `tests/m1max_portals/SHA2
 
 Linux CI runs the existing pure-stdlib SiliSense suite unchanged; the macOS reproducers above are standalone opt-in hardware checks and do not open sensors during Linux CI.
 
-## 4. Disclosure
+## 5. Disclosure
 
 - Hardware measurements, binary decoders, clean-room verifiers, and this write-up were produced by an agentic hardware characterization swarm with human oversight on a single Apple M1 Max (`MacBookPro18,2`).
 - Single-die binning values (e.g., exact P0/P1 voltages, GPU quadrant voltages, `Ta06`/`Ta0E` offsets, fan caps) are specific to this die and chassis (`Part I: E3_REIMPLEMENTED` on this host, not yet replicated across other M1 Max dies).
