@@ -1,0 +1,146 @@
+property,domain,encoding,state,raw0,freq_hz,freq_mhz,voltage_mv,sram_voltage_mv,v2_f_ghz
+voltage-states0,SOC,index,0,0,,,0,,
+voltage-states0,SOC,index,1,1,,,0,,
+voltage-states0,SOC,index,2,2,,,0,,
+voltage-states1,E-Cluster (EACC / Icestorm x2),q16_ns,0,109226,600000000,600.0,550,565,0.1815
+voltage-states1,E-Cluster (EACC / Icestorm x2),q16_ns,1,67423,972000000,972.0,609,565,0.360496
+voltage-states1,E-Cluster (EACC / Icestorm x2),q16_ns,2,49201,1332000000,1332.0,665,596,0.589044
+voltage-states1,E-Cluster (EACC / Icestorm x2),q16_ns,3,38460,1704000000,1704.0,765,643,0.997223
+voltage-states1,E-Cluster (EACC / Icestorm x2),q16_ns,4,31751,2064000000,2064.0,856,718,1.512367
+voltage-states1-sram,E-Cluster SRAM,hz,0,600000000,600000000,600.0,565,,0.191535
+voltage-states1-sram,E-Cluster SRAM,hz,1,972000000,972000000,972.0,565,,0.310287
+voltage-states1-sram,E-Cluster SRAM,hz,2,1332000000,1332000000,1332.0,596,,0.473148
+voltage-states1-sram,E-Cluster SRAM,hz,3,1704000000,1704000000,1704.0,643,,0.704517
+voltage-states1-sram,E-Cluster SRAM,hz,4,2064000000,2064000000,2064.0,718,,1.064042
+voltage-states2,DCS (DRAM Controller),index,0,0,,,0,,
+voltage-states2,DCS (DRAM Controller),index,1,1,,,0,,
+voltage-states2,DCS (DRAM Controller),index,2,2,,,0,,
+voltage-states2,DCS (DRAM Controller),index,3,3,,,0,,
+voltage-states5,P-Cluster 0 (PACC0 / Firestorm x4),q16_ns,0,109226,600000000,600.0,596,768,0.21313
+voltage-states5,P-Cluster 0 (PACC0 / Firestorm x4),q16_ns,1,79149,828000000,828.0,615,768,0.31317
+voltage-states5,P-Cluster 0 (PACC0 / Firestorm x4),q16_ns,2,62060,1056000000,1056.0,640,784,0.432538
+voltage-states5,P-Cluster 0 (PACC0 / Firestorm x4),q16_ns,3,50567,1296000000,1296.0,671,812,0.583512
+voltage-states5,P-Cluster 0 (PACC0 / Firestorm x4),q16_ns,4,43002,1524000000,1524.0,693,818,0.731899
+voltage-states5,P-Cluster 0 (PACC0 / Firestorm x4),q16_ns,5,37406,1752000000,1752.0,721,843,0.910761
+voltage-states5,P-Cluster 0 (PACC0 / Firestorm x4),q16_ns,6,33098,1980000000,1980.0,753,868,1.122678
+voltage-states5,P-Cluster 0 (PACC0 / Firestorm x4),q16_ns,7,29681,2208000000,2208.0,790,912,1.378013
+voltage-states5,P-Cluster 0 (PACC0 / Firestorm x4),q16_ns,8,26771,2448000000,2448.0,815,965,1.626023
+voltage-states5,P-Cluster 0 (PACC0 / Firestorm x4),q16_ns,9,24490,2676000000,2676.0,859,1025,1.97457
+voltage-states5,P-Cluster 0 (PACC0 / Firestorm x4),q16_ns,10,22567,2904000000,2904.0,950,1068,2.62086
+voltage-states5,P-Cluster 0 (PACC0 / Firestorm x4),q16_ns,11,21586,3036000000,3036.0,950,1068,2.73999
+voltage-states5,P-Cluster 0 (PACC0 / Firestorm x4),q16_ns,12,20924,3132000000,3132.0,950,1068,2.82663
+voltage-states5,P-Cluster 0 (PACC0 / Firestorm x4),q16_ns,13,20686,3168000000,3168.0,950,1068,2.85912
+voltage-states5,P-Cluster 0 (PACC0 / Firestorm x4),q16_ns,14,20302,3228000000,3228.0,950,1068,2.91327
+voltage-states5-sram,P-Cluster 0 SRAM,hz,0,600000000,600000000,600.0,768,,0.353894
+voltage-states5-sram,P-Cluster 0 SRAM,hz,1,828000000,828000000,828.0,768,,0.488374
+voltage-states5-sram,P-Cluster 0 SRAM,hz,2,1056000000,1056000000,1056.0,784,,0.649077
+voltage-states5-sram,P-Cluster 0 SRAM,hz,3,1296000000,1296000000,1296.0,812,,0.85451
+voltage-states5-sram,P-Cluster 0 SRAM,hz,4,1524000000,1524000000,1524.0,818,,1.019745
+voltage-states5-sram,P-Cluster 0 SRAM,hz,5,1752000000,1752000000,1752.0,843,,1.245057
+voltage-states5-sram,P-Cluster 0 SRAM,hz,6,1980000000,1980000000,1980.0,868,,1.49178
+voltage-states5-sram,P-Cluster 0 SRAM,hz,7,2208000000,2208000000,2208.0,912,,1.836491
+voltage-states5-sram,P-Cluster 0 SRAM,hz,8,2448000000,2448000000,2448.0,965,,2.279639
+voltage-states5-sram,P-Cluster 0 SRAM,hz,9,2676000000,2676000000,2676.0,1025,,2.811472
+voltage-states5-sram,P-Cluster 0 SRAM,hz,10,2904000000,2904000000,2904.0,1068,,3.312372
+voltage-states5-sram,P-Cluster 0 SRAM,hz,11,3036000000,3036000000,3036.0,1068,,3.462934
+voltage-states5-sram,P-Cluster 0 SRAM,hz,12,3132000000,3132000000,3132.0,1068,,3.572434
+voltage-states5-sram,P-Cluster 0 SRAM,hz,13,3168000000,3168000000,3168.0,1068,,3.613497
+voltage-states5-sram,P-Cluster 0 SRAM,hz,14,3228000000,3228000000,3228.0,1068,,3.681934
+voltage-states8,ANE (Neural Engine),hz,0,300000000,300000000,300.0,550,,0.09075
+voltage-states8,ANE (Neural Engine),hz,1,540000000,540000000,540.0,621,,0.208246
+voltage-states8,ANE (Neural Engine),hz,2,780000000,780000000,780.0,662,,0.34183
+voltage-states8,ANE (Neural Engine),hz,3,1020000000,1020000000,1020.0,746,,0.567646
+voltage-states8,ANE (Neural Engine),hz,4,1260000000,1260000000,1260.0,809,,0.824646
+voltage-states8,ANE (Neural Engine),hz,5,1500000000,1500000000,1500.0,884,,1.172184
+voltage-states9,GPU Quadrant 0 (GFX0 / 8 cores),hz,0,0,0,0.0,400,790,0.0
+voltage-states9,GPU Quadrant 0 (GFX0 / 8 cores),hz,1,388800000,388800000,388.8,628,790,0.153336
+voltage-states9,GPU Quadrant 0 (GFX0 / 8 cores),hz,2,486000000,486000000,486.0,643,790,0.200936
+voltage-states9,GPU Quadrant 0 (GFX0 / 8 cores),hz,3,648000000,648000000,648.0,662,790,0.283982
+voltage-states9,GPU Quadrant 0 (GFX0 / 8 cores),hz,4,777600000,777600000,777.6,706,790,0.387584
+voltage-states9,GPU Quadrant 0 (GFX0 / 8 cores),hz,5,972000000,972000000,972.0,762,790,0.564386
+voltage-states9,GPU Quadrant 0 (GFX0 / 8 cores),hz,6,1296000000,1296000000,1296.0,878,878,0.999066
+voltage-states9-sram,GPU Quadrant 0 SRAM,hz,0,0,0,0.0,790,,0.0
+voltage-states9-sram,GPU Quadrant 0 SRAM,hz,1,388800000,388800000,388.8,790,,0.24265
+voltage-states9-sram,GPU Quadrant 0 SRAM,hz,2,486000000,486000000,486.0,790,,0.303313
+voltage-states9-sram,GPU Quadrant 0 SRAM,hz,3,648000000,648000000,648.0,790,,0.404417
+voltage-states9-sram,GPU Quadrant 0 SRAM,hz,4,777600000,777600000,777.6,790,,0.4853
+voltage-states9-sram,GPU Quadrant 0 SRAM,hz,5,972000000,972000000,972.0,790,,0.606625
+voltage-states9-sram,GPU Quadrant 0 SRAM,hz,6,1296000000,1296000000,1296.0,878,,0.999066
+voltage-states11,DISP (Display Subsystem),hz,0,0,0,0.0,628,,0.0
+voltage-states12,AVEMSR (Video Encode/Scaler),hz,0,0,0,0.0,0,,0.0
+voltage-states13,P-Cluster 1 (PACC1 / Firestorm x4),q16_ns,0,109226,600000000,600.0,596,768,0.21313
+voltage-states13,P-Cluster 1 (PACC1 / Firestorm x4),q16_ns,1,79149,828000000,828.0,615,768,0.31317
+voltage-states13,P-Cluster 1 (PACC1 / Firestorm x4),q16_ns,2,62060,1056000000,1056.0,640,784,0.432538
+voltage-states13,P-Cluster 1 (PACC1 / Firestorm x4),q16_ns,3,50567,1296000000,1296.0,671,812,0.583512
+voltage-states13,P-Cluster 1 (PACC1 / Firestorm x4),q16_ns,4,43002,1524000000,1524.0,693,818,0.731899
+voltage-states13,P-Cluster 1 (PACC1 / Firestorm x4),q16_ns,5,37406,1752000000,1752.0,715,843,0.895666
+voltage-states13,P-Cluster 1 (PACC1 / Firestorm x4),q16_ns,6,33098,1980000000,1980.0,750,868,1.11375
+voltage-states13,P-Cluster 1 (PACC1 / Firestorm x4),q16_ns,7,29681,2208000000,2208.0,793,912,1.388499
+voltage-states13,P-Cluster 1 (PACC1 / Firestorm x4),q16_ns,8,26771,2448000000,2448.0,828,965,1.67831
+voltage-states13,P-Cluster 1 (PACC1 / Firestorm x4),q16_ns,9,24490,2676000000,2676.0,859,1025,1.97457
+voltage-states13,P-Cluster 1 (PACC1 / Firestorm x4),q16_ns,10,22567,2904000000,2904.0,962,1068,2.687489
+voltage-states13,P-Cluster 1 (PACC1 / Firestorm x4),q16_ns,11,21586,3036000000,3036.0,962,1068,2.809648
+voltage-states13,P-Cluster 1 (PACC1 / Firestorm x4),q16_ns,12,20924,3132000000,3132.0,962,1068,2.898491
+voltage-states13,P-Cluster 1 (PACC1 / Firestorm x4),q16_ns,13,20686,3168000000,3168.0,962,1068,2.931807
+voltage-states13,P-Cluster 1 (PACC1 / Firestorm x4),q16_ns,14,20302,3228000000,3228.0,962,1068,2.987333
+voltage-states13-sram,P-Cluster 1 SRAM,hz,0,600000000,600000000,600.0,768,,0.353894
+voltage-states13-sram,P-Cluster 1 SRAM,hz,1,828000000,828000000,828.0,768,,0.488374
+voltage-states13-sram,P-Cluster 1 SRAM,hz,2,1056000000,1056000000,1056.0,784,,0.649077
+voltage-states13-sram,P-Cluster 1 SRAM,hz,3,1296000000,1296000000,1296.0,812,,0.85451
+voltage-states13-sram,P-Cluster 1 SRAM,hz,4,1524000000,1524000000,1524.0,818,,1.019745
+voltage-states13-sram,P-Cluster 1 SRAM,hz,5,1752000000,1752000000,1752.0,843,,1.245057
+voltage-states13-sram,P-Cluster 1 SRAM,hz,6,1980000000,1980000000,1980.0,868,,1.49178
+voltage-states13-sram,P-Cluster 1 SRAM,hz,7,2208000000,2208000000,2208.0,912,,1.836491
+voltage-states13-sram,P-Cluster 1 SRAM,hz,8,2448000000,2448000000,2448.0,965,,2.279639
+voltage-states13-sram,P-Cluster 1 SRAM,hz,9,2676000000,2676000000,2676.0,1025,,2.811472
+voltage-states13-sram,P-Cluster 1 SRAM,hz,10,2904000000,2904000000,2904.0,1068,,3.312372
+voltage-states13-sram,P-Cluster 1 SRAM,hz,11,3036000000,3036000000,3036.0,1068,,3.462934
+voltage-states13-sram,P-Cluster 1 SRAM,hz,12,3132000000,3132000000,3132.0,1068,,3.572434
+voltage-states13-sram,P-Cluster 1 SRAM,hz,13,3168000000,3168000000,3168.0,1068,,3.613497
+voltage-states13-sram,P-Cluster 1 SRAM,hz,14,3228000000,3228000000,3228.0,1068,,3.681934
+voltage-states14,GPU Quadrant 1 (GFX1 / 8 cores),hz,0,0,0,0.0,400,790,0.0
+voltage-states14,GPU Quadrant 1 (GFX1 / 8 cores),hz,1,388800000,388800000,388.8,615,790,0.147054
+voltage-states14,GPU Quadrant 1 (GFX1 / 8 cores),hz,2,486000000,486000000,486.0,637,790,0.197204
+voltage-states14,GPU Quadrant 1 (GFX1 / 8 cores),hz,3,648000000,648000000,648.0,662,790,0.283982
+voltage-states14,GPU Quadrant 1 (GFX1 / 8 cores),hz,4,777600000,777600000,777.6,706,790,0.387584
+voltage-states14,GPU Quadrant 1 (GFX1 / 8 cores),hz,5,972000000,972000000,972.0,762,790,0.564386
+voltage-states14,GPU Quadrant 1 (GFX1 / 8 cores),hz,6,1296000000,1296000000,1296.0,881,881,1.005905
+voltage-states14-sram,GPU Quadrant 1 SRAM,hz,0,0,0,0.0,790,,0.0
+voltage-states14-sram,GPU Quadrant 1 SRAM,hz,1,388800000,388800000,388.8,790,,0.24265
+voltage-states14-sram,GPU Quadrant 1 SRAM,hz,2,486000000,486000000,486.0,790,,0.303313
+voltage-states14-sram,GPU Quadrant 1 SRAM,hz,3,648000000,648000000,648.0,790,,0.404417
+voltage-states14-sram,GPU Quadrant 1 SRAM,hz,4,777600000,777600000,777.6,790,,0.4853
+voltage-states14-sram,GPU Quadrant 1 SRAM,hz,5,972000000,972000000,972.0,790,,0.606625
+voltage-states14-sram,GPU Quadrant 1 SRAM,hz,6,1296000000,1296000000,1296.0,881,,1.005905
+voltage-states15,GPU Quadrant 2 (GFX2 / 8 cores),hz,0,0,0,0.0,400,790,0.0
+voltage-states15,GPU Quadrant 2 (GFX2 / 8 cores),hz,1,388800000,388800000,388.8,618,790,0.148492
+voltage-states15,GPU Quadrant 2 (GFX2 / 8 cores),hz,2,486000000,486000000,486.0,646,790,0.202816
+voltage-states15,GPU Quadrant 2 (GFX2 / 8 cores),hz,3,648000000,648000000,648.0,678,790,0.297875
+voltage-states15,GPU Quadrant 2 (GFX2 / 8 cores),hz,4,777600000,777600000,777.6,721,790,0.404228
+voltage-states15,GPU Quadrant 2 (GFX2 / 8 cores),hz,5,972000000,972000000,972.0,778,790,0.588336
+voltage-states15,GPU Quadrant 2 (GFX2 / 8 cores),hz,6,1296000000,1296000000,1296.0,893,893,1.033494
+voltage-states15-sram,GPU Quadrant 2 SRAM,hz,0,0,0,0.0,790,,0.0
+voltage-states15-sram,GPU Quadrant 2 SRAM,hz,1,388800000,388800000,388.8,790,,0.24265
+voltage-states15-sram,GPU Quadrant 2 SRAM,hz,2,486000000,486000000,486.0,790,,0.303313
+voltage-states15-sram,GPU Quadrant 2 SRAM,hz,3,648000000,648000000,648.0,790,,0.404417
+voltage-states15-sram,GPU Quadrant 2 SRAM,hz,4,777600000,777600000,777.6,790,,0.4853
+voltage-states15-sram,GPU Quadrant 2 SRAM,hz,5,972000000,972000000,972.0,790,,0.606625
+voltage-states15-sram,GPU Quadrant 2 SRAM,hz,6,1296000000,1296000000,1296.0,893,,1.033494
+voltage-states16,GPU Quadrant 3 (GFX3 / 8 cores),hz,0,0,0,0.0,400,790,0.0
+voltage-states16,GPU Quadrant 3 (GFX3 / 8 cores),hz,1,388800000,388800000,388.8,628,790,0.153336
+voltage-states16,GPU Quadrant 3 (GFX3 / 8 cores),hz,2,486000000,486000000,486.0,643,790,0.200936
+voltage-states16,GPU Quadrant 3 (GFX3 / 8 cores),hz,3,648000000,648000000,648.0,662,790,0.283982
+voltage-states16,GPU Quadrant 3 (GFX3 / 8 cores),hz,4,777600000,777600000,777.6,706,790,0.387584
+voltage-states16,GPU Quadrant 3 (GFX3 / 8 cores),hz,5,972000000,972000000,972.0,768,790,0.573309
+voltage-states16,GPU Quadrant 3 (GFX3 / 8 cores),hz,6,1296000000,1296000000,1296.0,893,893,1.033494
+voltage-states16-sram,GPU Quadrant 3 SRAM,hz,0,0,0,0.0,790,,0.0
+voltage-states16-sram,GPU Quadrant 3 SRAM,hz,1,388800000,388800000,388.8,790,,0.24265
+voltage-states16-sram,GPU Quadrant 3 SRAM,hz,2,486000000,486000000,486.0,790,,0.303313
+voltage-states16-sram,GPU Quadrant 3 SRAM,hz,3,648000000,648000000,648.0,790,,0.404417
+voltage-states16-sram,GPU Quadrant 3 SRAM,hz,4,777600000,777600000,777.6,790,,0.4853
+voltage-states16-sram,GPU Quadrant 3 SRAM,hz,5,972000000,972000000,972.0,790,,0.606625
+voltage-states16-sram,GPU Quadrant 3 SRAM,hz,6,1296000000,1296000000,1296.0,893,,1.033494
+voltage-states30,SOC/FAB Fixed Rail (vs30),hz,0,0,0,0.0,603,,0.0
+voltage-states31,AFR (Apple Fabric Ring),hz,0,400000000,400000000,400.0,618,,0.15277
+voltage-states31,AFR (Apple Fabric Ring),hz,1,720000000,720000000,720.0,693,,0.345779
+voltage-states31,AFR (Apple Fabric Ring),hz,2,900000000,900000000,900.0,746,,0.500864
