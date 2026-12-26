@@ -1,0 +1,1578 @@
+{
+  "voltage-states0": {
+    "domain": "SOC",
+    "encoding": "index",
+    "states": [
+      {
+        "state": 0,
+        "raw0": 0,
+        "freq_hz": null,
+        "freq_mhz": null,
+        "voltage_mv": 0,
+        "sram_voltage_mv": null,
+        "v2_f_ghz": null,
+        "q16_round_err_ppm": null
+      },
+      {
+        "state": 1,
+        "raw0": 1,
+        "freq_hz": null,
+        "freq_mhz": null,
+        "voltage_mv": 0,
+        "sram_voltage_mv": null,
+        "v2_f_ghz": null,
+        "q16_round_err_ppm": null
+      },
+      {
+        "state": 2,
+        "raw0": 2,
+        "freq_hz": null,
+        "freq_mhz": null,
+        "voltage_mv": 0,
+        "sram_voltage_mv": null,
+        "v2_f_ghz": null,
+        "q16_round_err_ppm": null
+      }
+    ]
+  },
+  "voltage-states1": {
+    "domain": "E-Cluster (EACC / Icestorm x2)",
+    "encoding": "q16_ns",
+    "states": [
+      {
+        "state": 0,
+        "raw0": 109226,
+        "freq_hz": 600000000,
+        "freq_mhz": 600.0,
+        "voltage_mv": 550,
+        "sram_voltage_mv": 565,
+        "v2_f_ghz": 0.1815,
+        "q16_round_err_ppm": 6.1
+      },
+      {
+        "state": 1,
+        "raw0": 67423,
+        "freq_hz": 972000000,
+        "freq_mhz": 972.0,
+        "voltage_mv": 609,
+        "sram_voltage_mv": 565,
+        "v2_f_ghz": 0.360496,
+        "q16_round_err_ppm": 12.88
+      },
+      {
+        "state": 2,
+        "raw0": 49201,
+        "freq_hz": 1332000000,
+        "freq_mhz": 1332.0,
+        "voltage_mv": 665,
+        "sram_voltage_mv": 596,
+        "v2_f_ghz": 0.589044,
+        "q16_round_err_ppm": 4.09
+      },
+      {
+        "state": 3,
+        "raw0": 38460,
+        "freq_hz": 1704000000,
+        "freq_mhz": 1704.0,
+        "voltage_mv": 765,
+        "sram_voltage_mv": 643,
+        "v2_f_ghz": 0.997223,
+        "q16_round_err_ppm": 2.44
+      },
+      {
+        "state": 4,
+        "raw0": 31751,
+        "freq_hz": 2064000000,
+        "freq_mhz": 2064.0,
+        "voltage_mv": 856,
+        "sram_voltage_mv": 718,
+        "v2_f_ghz": 1.512367,
+        "q16_round_err_ppm": 29.54
+      }
+    ]
+  },
+  "voltage-states1-sram": {
+    "domain": "E-Cluster SRAM",
+    "encoding": "hz",
+    "states": [
+      {
+        "state": 0,
+        "raw0": 600000000,
+        "freq_hz": 600000000,
+        "freq_mhz": 600.0,
+        "voltage_mv": 565,
+        "sram_voltage_mv": null,
+        "v2_f_ghz": 0.191535,
+        "q16_round_err_ppm": null
+      },
+      {
+        "state": 1,
+        "raw0": 972000000,
+        "freq_hz": 972000000,
+        "freq_mhz": 972.0,
+        "voltage_mv": 565,
+        "sram_voltage_mv": null,
+        "v2_f_ghz": 0.310287,
+        "q16_round_err_ppm": null
+      },
+      {
+        "state": 2,
+        "raw0": 1332000000,
+        "freq_hz": 1332000000,
+        "freq_mhz": 1332.0,
+        "voltage_mv": 596,
+        "sram_voltage_mv": null,
+        "v2_f_ghz": 0.473148,
+        "q16_round_err_ppm": null
+      },
+      {
+        "state": 3,
+        "raw0": 1704000000,
+        "freq_hz": 1704000000,
+        "freq_mhz": 1704.0,
+        "voltage_mv": 643,
+        "sram_voltage_mv": null,
+        "v2_f_ghz": 0.704517,
+        "q16_round_err_ppm": null
+      },
+      {
+        "state": 4,
+        "raw0": 2064000000,
+        "freq_hz": 2064000000,
+        "freq_mhz": 2064.0,
+        "voltage_mv": 718,
+        "sram_voltage_mv": null,
+        "v2_f_ghz": 1.064042,
+        "q16_round_err_ppm": null
+      }
+    ]
+  },
+  "voltage-states2": {
+    "domain": "DCS (DRAM Controller)",
+    "encoding": "index",
+    "states": [
+      {
+        "state": 0,
+        "raw0": 0,
+        "freq_hz": null,
+        "freq_mhz": null,
+        "voltage_mv": 0,
+        "sram_voltage_mv": null,
+        "v2_f_ghz": null,
+        "q16_round_err_ppm": null
+      },
+      {
+        "state": 1,
+        "raw0": 1,
+        "freq_hz": null,
+        "freq_mhz": null,
+        "voltage_mv": 0,
+        "sram_voltage_mv": null,
+        "v2_f_ghz": null,
+        "q16_round_err_ppm": null
+      },
+      {
+        "state": 2,
+        "raw0": 2,
+        "freq_hz": null,
+        "freq_mhz": null,
+        "voltage_mv": 0,
+        "sram_voltage_mv": null,
+        "v2_f_ghz": null,
+        "q16_round_err_ppm": null
+      },
+      {
+        "state": 3,
+        "raw0": 3,
+        "freq_hz": null,
+        "freq_mhz": null,
+        "voltage_mv": 0,
+        "sram_voltage_mv": null,
+        "v2_f_ghz": null,
+        "q16_round_err_ppm": null
+      }
+    ]
+  },
+  "voltage-states5": {
+    "domain": "P-Cluster 0 (PACC0 / Firestorm x4)",
+    "encoding": "q16_ns",
+    "states": [
+      {
+        "state": 0,
+        "raw0": 109226,
+        "freq_hz": 600000000,
+        "freq_mhz": 600.0,
+        "voltage_mv": 596,
+        "sram_voltage_mv": 768,
+        "v2_f_ghz": 0.21313,
+        "q16_round_err_ppm": 6.1
+      },
+      {
+        "state": 1,
+        "raw0": 79149,
+        "freq_hz": 828000000,
+        "freq_mhz": 828.0,
+        "voltage_mv": 615,
+        "sram_voltage_mv": 768,
+        "v2_f_ghz": 0.31317,
+        "q16_round_err_ppm": 9.58
+      },
+      {
+        "state": 2,
+        "raw0": 62060,
+        "freq_hz": 1056000000,
+        "freq_mhz": 1056.0,
+        "voltage_mv": 640,
+        "sram_voltage_mv": 784,
+        "v2_f_ghz": 0.432538,
+        "q16_round_err_ppm": 9.77
+      },
+      {
+        "state": 3,
+        "raw0": 50567,
+        "freq_hz": 1296000000,
+        "freq_mhz": 1296.0,
+        "voltage_mv": 671,
+        "sram_voltage_mv": 812,
+        "v2_f_ghz": 0.583512,
+        "q16_round_err_ppm": 17.82
+      },
+      {
+        "state": 4,
+        "raw0": 43002,
+        "freq_hz": 1524000000,
+        "freq_mhz": 1524.0,
+        "voltage_mv": 693,
+        "sram_voltage_mv": 818,
+        "v2_f_ghz": 0.731899,
+        "q16_round_err_ppm": 14.53
+      },
+      {
+        "state": 5,
+        "raw0": 37406,
+        "freq_hz": 1752000000,
+        "freq_mhz": 1752.0,
+        "voltage_mv": 721,
+        "sram_voltage_mv": 843,
+        "v2_f_ghz": 0.910761,
+        "q16_round_err_ppm": 10.5
+      },
+      {
+        "state": 6,
+        "raw0": 33098,
+        "freq_hz": 1980000000,
+        "freq_mhz": 1980.0,
+        "voltage_mv": 753,
+        "sram_voltage_mv": 868,
+        "v2_f_ghz": 1.122678,
+        "q16_round_err_ppm": 29.91
+      },
+      {
+        "state": 7,
+        "raw0": 29681,
+        "freq_hz": 2208000000,
+        "freq_mhz": 2208.0,
+        "voltage_mv": 790,
+        "sram_voltage_mv": 912,
+        "v2_f_ghz": 1.378013,
+        "q16_round_err_ppm": 5.37
+      },
+      {
+        "state": 8,
+        "raw0": 26771,
+        "freq_hz": 2448000000,
+        "freq_mhz": 2448.0,
+        "voltage_mv": 815,
+        "sram_voltage_mv": 965,
+        "v2_f_ghz": 1.626023,
+        "q16_round_err_ppm": 9.03
+      },
+      {
+        "state": 9,
+        "raw0": 24490,
+        "freq_hz": 2676000000,
+        "freq_mhz": 2676.0,
+        "voltage_mv": 859,
+        "sram_voltage_mv": 1025,
+        "v2_f_ghz": 1.97457,
+        "q16_round_err_ppm": 11.6
+      },
+      {
+        "state": 10,
+        "raw0": 22567,
+        "freq_hz": 2904000000,
+        "freq_mhz": 2904.0,
+        "voltage_mv": 950,
+        "sram_voltage_mv": 1068,
+        "v2_f_ghz": 2.62086,
+        "q16_round_err_ppm": 21.85
+      },
+      {
+        "state": 11,
+        "raw0": 21586,
+        "freq_hz": 3036000000,
+        "freq_mhz": 3036.0,
+        "voltage_mv": 950,
+        "sram_voltage_mv": 1068,
+        "v2_f_ghz": 2.73999,
+        "q16_round_err_ppm": 13.79
+      },
+      {
+        "state": 12,
+        "raw0": 20924,
+        "freq_hz": 3132000000,
+        "freq_mhz": 3132.0,
+        "voltage_mv": 950,
+        "sram_voltage_mv": 1068,
+        "v2_f_ghz": 2.82663,
+        "q16_round_err_ppm": 31.01
+      },
+      {
+        "state": 13,
+        "raw0": 20686,
+        "freq_hz": 3168000000,
+        "freq_mhz": 3168.0,
+        "voltage_mv": 950,
+        "sram_voltage_mv": 1068,
+        "v2_f_ghz": 2.85912,
+        "q16_round_err_ppm": 41.99
+      },
+      {
+        "state": 14,
+        "raw0": 20302,
+        "freq_hz": 3228000000,
+        "freq_mhz": 3228.0,
+        "voltage_mv": 950,
+        "sram_voltage_mv": 1068,
+        "v2_f_ghz": 2.91327,
+        "q16_round_err_ppm": 17.46
+      }
+    ]
+  },
+  "voltage-states5-sram": {
+    "domain": "P-Cluster 0 SRAM",
+    "encoding": "hz",
+    "states": [
+      {
+        "state": 0,
+        "raw0": 600000000,
+        "freq_hz": 600000000,
+        "freq_mhz": 600.0,
+        "voltage_mv": 768,
+        "sram_voltage_mv": null,
+        "v2_f_ghz": 0.353894,
+        "q16_round_err_ppm": null
+      },
+      {
+        "state": 1,
+        "raw0": 828000000,
+        "freq_hz": 828000000,
+        "freq_mhz": 828.0,
+        "voltage_mv": 768,
+        "sram_voltage_mv": null,
+        "v2_f_ghz": 0.488374,
+        "q16_round_err_ppm": null
+      },
+      {
+        "state": 2,
+        "raw0": 1056000000,
+        "freq_hz": 1056000000,
+        "freq_mhz": 1056.0,
+        "voltage_mv": 784,
+        "sram_voltage_mv": null,
+        "v2_f_ghz": 0.649077,
+        "q16_round_err_ppm": null
+      },
+      {
+        "state": 3,
+        "raw0": 1296000000,
+        "freq_hz": 1296000000,
+        "freq_mhz": 1296.0,
+        "voltage_mv": 812,
+        "sram_voltage_mv": null,
+        "v2_f_ghz": 0.85451,
+        "q16_round_err_ppm": null
+      },
+      {
+        "state": 4,
+        "raw0": 1524000000,
+        "freq_hz": 1524000000,
+        "freq_mhz": 1524.0,
+        "voltage_mv": 818,
+        "sram_voltage_mv": null,
+        "v2_f_ghz": 1.019745,
+        "q16_round_err_ppm": null
+      },
+      {
+        "state": 5,
+        "raw0": 1752000000,
+        "freq_hz": 1752000000,
+        "freq_mhz": 1752.0,
+        "voltage_mv": 843,
+        "sram_voltage_mv": null,
+        "v2_f_ghz": 1.245057,
+        "q16_round_err_ppm": null
+      },
+      {
+        "state": 6,
+        "raw0": 1980000000,
+        "freq_hz": 1980000000,
+        "freq_mhz": 1980.0,
+        "voltage_mv": 868,
+        "sram_voltage_mv": null,
+        "v2_f_ghz": 1.49178,
+        "q16_round_err_ppm": null
+      },
+      {
+        "state": 7,
+        "raw0": 2208000000,
+        "freq_hz": 2208000000,
+        "freq_mhz": 2208.0,
+        "voltage_mv": 912,
+        "sram_voltage_mv": null,
+        "v2_f_ghz": 1.836491,
+        "q16_round_err_ppm": null
+      },
+      {
+        "state": 8,
+        "raw0": 2448000000,
+        "freq_hz": 2448000000,
+        "freq_mhz": 2448.0,
+        "voltage_mv": 965,
+        "sram_voltage_mv": null,
+        "v2_f_ghz": 2.279639,
+        "q16_round_err_ppm": null
+      },
+      {
+        "state": 9,
+        "raw0": 2676000000,
+        "freq_hz": 2676000000,
+        "freq_mhz": 2676.0,
+        "voltage_mv": 1025,
+        "sram_voltage_mv": null,
+        "v2_f_ghz": 2.811472,
+        "q16_round_err_ppm": null
+      },
+      {
+        "state": 10,
+        "raw0": 2904000000,
+        "freq_hz": 2904000000,
+        "freq_mhz": 2904.0,
+        "voltage_mv": 1068,
+        "sram_voltage_mv": null,
+        "v2_f_ghz": 3.312372,
+        "q16_round_err_ppm": null
+      },
+      {
+        "state": 11,
+        "raw0": 3036000000,
+        "freq_hz": 3036000000,
+        "freq_mhz": 3036.0,
+        "voltage_mv": 1068,
+        "sram_voltage_mv": null,
+        "v2_f_ghz": 3.462934,
+        "q16_round_err_ppm": null
+      },
+      {
+        "state": 12,
+        "raw0": 3132000000,
+        "freq_hz": 3132000000,
+        "freq_mhz": 3132.0,
+        "voltage_mv": 1068,
+        "sram_voltage_mv": null,
+        "v2_f_ghz": 3.572434,
+        "q16_round_err_ppm": null
+      },
+      {
+        "state": 13,
+        "raw0": 3168000000,
+        "freq_hz": 3168000000,
+        "freq_mhz": 3168.0,
+        "voltage_mv": 1068,
+        "sram_voltage_mv": null,
+        "v2_f_ghz": 3.613497,
+        "q16_round_err_ppm": null
+      },
+      {
+        "state": 14,
+        "raw0": 3228000000,
+        "freq_hz": 3228000000,
+        "freq_mhz": 3228.0,
+        "voltage_mv": 1068,
+        "sram_voltage_mv": null,
+        "v2_f_ghz": 3.681934,
+        "q16_round_err_ppm": null
+      }
+    ]
+  },
+  "voltage-states8": {
+    "domain": "ANE (Neural Engine)",
+    "encoding": "hz",
+    "states": [
+      {
+        "state": 0,
+        "raw0": 300000000,
+        "freq_hz": 300000000,
+        "freq_mhz": 300.0,
+        "voltage_mv": 550,
+        "sram_voltage_mv": null,
+        "v2_f_ghz": 0.09075,
+        "q16_round_err_ppm": null
+      },
+      {
+        "state": 1,
+        "raw0": 540000000,
+        "freq_hz": 540000000,
+        "freq_mhz": 540.0,
+        "voltage_mv": 621,
+        "sram_voltage_mv": null,
+        "v2_f_ghz": 0.208246,
+        "q16_round_err_ppm": null
+      },
+      {
+        "state": 2,
+        "raw0": 780000000,
+        "freq_hz": 780000000,
+        "freq_mhz": 780.0,
+        "voltage_mv": 662,
+        "sram_voltage_mv": null,
+        "v2_f_ghz": 0.34183,
+        "q16_round_err_ppm": null
+      },
+      {
+        "state": 3,
+        "raw0": 1020000000,
+        "freq_hz": 1020000000,
+        "freq_mhz": 1020.0,
+        "voltage_mv": 746,
+        "sram_voltage_mv": null,
+        "v2_f_ghz": 0.567646,
+        "q16_round_err_ppm": null
+      },
+      {
+        "state": 4,
+        "raw0": 1260000000,
+        "freq_hz": 1260000000,
+        "freq_mhz": 1260.0,
+        "voltage_mv": 809,
+        "sram_voltage_mv": null,
+        "v2_f_ghz": 0.824646,
+        "q16_round_err_ppm": null
+      },
+      {
+        "state": 5,
+        "raw0": 1500000000,
+        "freq_hz": 1500000000,
+        "freq_mhz": 1500.0,
+        "voltage_mv": 884,
+        "sram_voltage_mv": null,
+        "v2_f_ghz": 1.172184,
+        "q16_round_err_ppm": null
+      }
+    ]
+  },
+  "voltage-states9": {
+    "domain": "GPU Quadrant 0 (GFX0 / 8 cores)",
+    "encoding": "hz",
+    "states": [
+      {
+        "state": 0,
+        "raw0": 0,
+        "freq_hz": 0,
+        "freq_mhz": 0.0,
+        "voltage_mv": 400,
+        "sram_voltage_mv": 790,
+        "v2_f_ghz": 0.0,
+        "q16_round_err_ppm": null
+      },
+      {
+        "state": 1,
+        "raw0": 388800000,
+        "freq_hz": 388800000,
+        "freq_mhz": 388.8,
+        "voltage_mv": 628,
+        "sram_voltage_mv": 790,
+        "v2_f_ghz": 0.153336,
+        "q16_round_err_ppm": null
+      },
+      {
+        "state": 2,
+        "raw0": 486000000,
+        "freq_hz": 486000000,
+        "freq_mhz": 486.0,
+        "voltage_mv": 643,
+        "sram_voltage_mv": 790,
+        "v2_f_ghz": 0.200936,
+        "q16_round_err_ppm": null
+      },
+      {
+        "state": 3,
+        "raw0": 648000000,
+        "freq_hz": 648000000,
+        "freq_mhz": 648.0,
+        "voltage_mv": 662,
+        "sram_voltage_mv": 790,
+        "v2_f_ghz": 0.283982,
+        "q16_round_err_ppm": null
+      },
+      {
+        "state": 4,
+        "raw0": 777600000,
+        "freq_hz": 777600000,
+        "freq_mhz": 777.6,
+        "voltage_mv": 706,
+        "sram_voltage_mv": 790,
+        "v2_f_ghz": 0.387584,
+        "q16_round_err_ppm": null
+      },
+      {
+        "state": 5,
+        "raw0": 972000000,
+        "freq_hz": 972000000,
+        "freq_mhz": 972.0,
+        "voltage_mv": 762,
+        "sram_voltage_mv": 790,
+        "v2_f_ghz": 0.564386,
+        "q16_round_err_ppm": null
+      },
+      {
+        "state": 6,
+        "raw0": 1296000000,
+        "freq_hz": 1296000000,
+        "freq_mhz": 1296.0,
+        "voltage_mv": 878,
+        "sram_voltage_mv": 878,
+        "v2_f_ghz": 0.999066,
+        "q16_round_err_ppm": null
+      }
+    ]
+  },
+  "voltage-states9-sram": {
+    "domain": "GPU Quadrant 0 SRAM",
+    "encoding": "hz",
+    "states": [
+      {
+        "state": 0,
+        "raw0": 0,
+        "freq_hz": 0,
+        "freq_mhz": 0.0,
+        "voltage_mv": 790,
+        "sram_voltage_mv": null,
+        "v2_f_ghz": 0.0,
+        "q16_round_err_ppm": null
+      },
+      {
+        "state": 1,
+        "raw0": 388800000,
+        "freq_hz": 388800000,
+        "freq_mhz": 388.8,
+        "voltage_mv": 790,
+        "sram_voltage_mv": null,
+        "v2_f_ghz": 0.24265,
+        "q16_round_err_ppm": null
+      },
+      {
+        "state": 2,
+        "raw0": 486000000,
+        "freq_hz": 486000000,
+        "freq_mhz": 486.0,
+        "voltage_mv": 790,
+        "sram_voltage_mv": null,
+        "v2_f_ghz": 0.303313,
+        "q16_round_err_ppm": null
+      },
+      {
+        "state": 3,
+        "raw0": 648000000,
+        "freq_hz": 648000000,
+        "freq_mhz": 648.0,
+        "voltage_mv": 790,
+        "sram_voltage_mv": null,
+        "v2_f_ghz": 0.404417,
+        "q16_round_err_ppm": null
+      },
+      {
+        "state": 4,
+        "raw0": 777600000,
+        "freq_hz": 777600000,
+        "freq_mhz": 777.6,
+        "voltage_mv": 790,
+        "sram_voltage_mv": null,
+        "v2_f_ghz": 0.4853,
+        "q16_round_err_ppm": null
+      },
+      {
+        "state": 5,
+        "raw0": 972000000,
+        "freq_hz": 972000000,
+        "freq_mhz": 972.0,
+        "voltage_mv": 790,
+        "sram_voltage_mv": null,
+        "v2_f_ghz": 0.606625,
+        "q16_round_err_ppm": null
+      },
+      {
+        "state": 6,
+        "raw0": 1296000000,
+        "freq_hz": 1296000000,
+        "freq_mhz": 1296.0,
+        "voltage_mv": 878,
+        "sram_voltage_mv": null,
+        "v2_f_ghz": 0.999066,
+        "q16_round_err_ppm": null
+      }
+    ]
+  },
+  "voltage-states11": {
+    "domain": "DISP (Display Subsystem)",
+    "encoding": "hz",
+    "states": [
+      {
+        "state": 0,
+        "raw0": 0,
+        "freq_hz": 0,
+        "freq_mhz": 0.0,
+        "voltage_mv": 628,
+        "sram_voltage_mv": null,
+        "v2_f_ghz": 0.0,
+        "q16_round_err_ppm": null
+      }
+    ]
+  },
+  "voltage-states12": {
+    "domain": "AVEMSR (Video Encode/Scaler)",
+    "encoding": "hz",
+    "states": [
+      {
+        "state": 0,
+        "raw0": 0,
+        "freq_hz": 0,
+        "freq_mhz": 0.0,
+        "voltage_mv": 0,
+        "sram_voltage_mv": null,
+        "v2_f_ghz": 0.0,
+        "q16_round_err_ppm": null
+      }
+    ]
+  },
+  "voltage-states13": {
+    "domain": "P-Cluster 1 (PACC1 / Firestorm x4)",
+    "encoding": "q16_ns",
+    "states": [
+      {
+        "state": 0,
+        "raw0": 109226,
+        "freq_hz": 600000000,
+        "freq_mhz": 600.0,
+        "voltage_mv": 596,
+        "sram_voltage_mv": 768,
+        "v2_f_ghz": 0.21313,
+        "q16_round_err_ppm": 6.1
+      },
+      {
+        "state": 1,
+        "raw0": 79149,
+        "freq_hz": 828000000,
+        "freq_mhz": 828.0,
+        "voltage_mv": 615,
+        "sram_voltage_mv": 768,
+        "v2_f_ghz": 0.31317,
+        "q16_round_err_ppm": 9.58
+      },
+      {
+        "state": 2,
+        "raw0": 62060,
+        "freq_hz": 1056000000,
+        "freq_mhz": 1056.0,
+        "voltage_mv": 640,
+        "sram_voltage_mv": 784,
+        "v2_f_ghz": 0.432538,
+        "q16_round_err_ppm": 9.77
+      },
+      {
+        "state": 3,
+        "raw0": 50567,
+        "freq_hz": 1296000000,
+        "freq_mhz": 1296.0,
+        "voltage_mv": 671,
+        "sram_voltage_mv": 812,
+        "v2_f_ghz": 0.583512,
+        "q16_round_err_ppm": 17.82
+      },
+      {
+        "state": 4,
+        "raw0": 43002,
+        "freq_hz": 1524000000,
+        "freq_mhz": 1524.0,
+        "voltage_mv": 693,
+        "sram_voltage_mv": 818,
+        "v2_f_ghz": 0.731899,
+        "q16_round_err_ppm": 14.53
+      },
+      {
+        "state": 5,
+        "raw0": 37406,
+        "freq_hz": 1752000000,
+        "freq_mhz": 1752.0,
+        "voltage_mv": 715,
+        "sram_voltage_mv": 843,
+        "v2_f_ghz": 0.895666,
+        "q16_round_err_ppm": 10.5
+      },
+      {
+        "state": 6,
+        "raw0": 33098,
+        "freq_hz": 1980000000,
+        "freq_mhz": 1980.0,
+        "voltage_mv": 750,
+        "sram_voltage_mv": 868,
+        "v2_f_ghz": 1.11375,
+        "q16_round_err_ppm": 29.91
+      },
+      {
+        "state": 7,
+        "raw0": 29681,
+        "freq_hz": 2208000000,
+        "freq_mhz": 2208.0,
+        "voltage_mv": 793,
+        "sram_voltage_mv": 912,
+        "v2_f_ghz": 1.388499,
+        "q16_round_err_ppm": 5.37
+      },
+      {
+        "state": 8,
+        "raw0": 26771,
+        "freq_hz": 2448000000,
+        "freq_mhz": 2448.0,
+        "voltage_mv": 828,
+        "sram_voltage_mv": 965,
+        "v2_f_ghz": 1.67831,
+        "q16_round_err_ppm": 9.03
+      },
+      {
+        "state": 9,
+        "raw0": 24490,
+        "freq_hz": 2676000000,
+        "freq_mhz": 2676.0,
+        "voltage_mv": 859,
+        "sram_voltage_mv": 1025,
+        "v2_f_ghz": 1.97457,
+        "q16_round_err_ppm": 11.6
+      },
+      {
+        "state": 10,
+        "raw0": 22567,
+        "freq_hz": 2904000000,
+        "freq_mhz": 2904.0,
+        "voltage_mv": 962,
+        "sram_voltage_mv": 1068,
+        "v2_f_ghz": 2.687489,
+        "q16_round_err_ppm": 21.85
+      },
+      {
+        "state": 11,
+        "raw0": 21586,
+        "freq_hz": 3036000000,
+        "freq_mhz": 3036.0,
+        "voltage_mv": 962,
+        "sram_voltage_mv": 1068,
+        "v2_f_ghz": 2.809648,
+        "q16_round_err_ppm": 13.79
+      },
+      {
+        "state": 12,
+        "raw0": 20924,
+        "freq_hz": 3132000000,
+        "freq_mhz": 3132.0,
+        "voltage_mv": 962,
+        "sram_voltage_mv": 1068,
+        "v2_f_ghz": 2.898491,
+        "q16_round_err_ppm": 31.01
+      },
+      {
+        "state": 13,
+        "raw0": 20686,
+        "freq_hz": 3168000000,
+        "freq_mhz": 3168.0,
+        "voltage_mv": 962,
+        "sram_voltage_mv": 1068,
+        "v2_f_ghz": 2.931807,
+        "q16_round_err_ppm": 41.99
+      },
+      {
+        "state": 14,
+        "raw0": 20302,
+        "freq_hz": 3228000000,
+        "freq_mhz": 3228.0,
+        "voltage_mv": 962,
+        "sram_voltage_mv": 1068,
+        "v2_f_ghz": 2.987333,
+        "q16_round_err_ppm": 17.46
+      }
+    ]
+  },
+  "voltage-states13-sram": {
+    "domain": "P-Cluster 1 SRAM",
+    "encoding": "hz",
+    "states": [
+      {
+        "state": 0,
+        "raw0": 600000000,
+        "freq_hz": 600000000,
+        "freq_mhz": 600.0,
+        "voltage_mv": 768,
+        "sram_voltage_mv": null,
+        "v2_f_ghz": 0.353894,
+        "q16_round_err_ppm": null
+      },
+      {
+        "state": 1,
+        "raw0": 828000000,
+        "freq_hz": 828000000,
+        "freq_mhz": 828.0,
+        "voltage_mv": 768,
+        "sram_voltage_mv": null,
+        "v2_f_ghz": 0.488374,
+        "q16_round_err_ppm": null
+      },
+      {
+        "state": 2,
+        "raw0": 1056000000,
+        "freq_hz": 1056000000,
+        "freq_mhz": 1056.0,
+        "voltage_mv": 784,
+        "sram_voltage_mv": null,
+        "v2_f_ghz": 0.649077,
+        "q16_round_err_ppm": null
+      },
+      {
+        "state": 3,
+        "raw0": 1296000000,
+        "freq_hz": 1296000000,
+        "freq_mhz": 1296.0,
+        "voltage_mv": 812,
+        "sram_voltage_mv": null,
+        "v2_f_ghz": 0.85451,
+        "q16_round_err_ppm": null
+      },
+      {
+        "state": 4,
+        "raw0": 1524000000,
+        "freq_hz": 1524000000,
+        "freq_mhz": 1524.0,
+        "voltage_mv": 818,
+        "sram_voltage_mv": null,
+        "v2_f_ghz": 1.019745,
+        "q16_round_err_ppm": null
+      },
+      {
+        "state": 5,
+        "raw0": 1752000000,
+        "freq_hz": 1752000000,
+        "freq_mhz": 1752.0,
+        "voltage_mv": 843,
+        "sram_voltage_mv": null,
+        "v2_f_ghz": 1.245057,
+        "q16_round_err_ppm": null
+      },
+      {
+        "state": 6,
+        "raw0": 1980000000,
+        "freq_hz": 1980000000,
+        "freq_mhz": 1980.0,
+        "voltage_mv": 868,
+        "sram_voltage_mv": null,
+        "v2_f_ghz": 1.49178,
+        "q16_round_err_ppm": null
+      },
+      {
+        "state": 7,
+        "raw0": 2208000000,
+        "freq_hz": 2208000000,
+        "freq_mhz": 2208.0,
+        "voltage_mv": 912,
+        "sram_voltage_mv": null,
+        "v2_f_ghz": 1.836491,
+        "q16_round_err_ppm": null
+      },
+      {
+        "state": 8,
+        "raw0": 2448000000,
+        "freq_hz": 2448000000,
+        "freq_mhz": 2448.0,
+        "voltage_mv": 965,
+        "sram_voltage_mv": null,
+        "v2_f_ghz": 2.279639,
+        "q16_round_err_ppm": null
+      },
+      {
+        "state": 9,
+        "raw0": 2676000000,
+        "freq_hz": 2676000000,
+        "freq_mhz": 2676.0,
+        "voltage_mv": 1025,
+        "sram_voltage_mv": null,
+        "v2_f_ghz": 2.811472,
+        "q16_round_err_ppm": null
+      },
+      {
+        "state": 10,
+        "raw0": 2904000000,
+        "freq_hz": 2904000000,
+        "freq_mhz": 2904.0,
+        "voltage_mv": 1068,
+        "sram_voltage_mv": null,
+        "v2_f_ghz": 3.312372,
+        "q16_round_err_ppm": null
+      },
+      {
+        "state": 11,
+        "raw0": 3036000000,
+        "freq_hz": 3036000000,
+        "freq_mhz": 3036.0,
+        "voltage_mv": 1068,
+        "sram_voltage_mv": null,
+        "v2_f_ghz": 3.462934,
+        "q16_round_err_ppm": null
+      },
+      {
+        "state": 12,
+        "raw0": 3132000000,
+        "freq_hz": 3132000000,
+        "freq_mhz": 3132.0,
+        "voltage_mv": 1068,
+        "sram_voltage_mv": null,
+        "v2_f_ghz": 3.572434,
+        "q16_round_err_ppm": null
+      },
+      {
+        "state": 13,
+        "raw0": 3168000000,
+        "freq_hz": 3168000000,
+        "freq_mhz": 3168.0,
+        "voltage_mv": 1068,
+        "sram_voltage_mv": null,
+        "v2_f_ghz": 3.613497,
+        "q16_round_err_ppm": null
+      },
+      {
+        "state": 14,
+        "raw0": 3228000000,
+        "freq_hz": 3228000000,
+        "freq_mhz": 3228.0,
+        "voltage_mv": 1068,
+        "sram_voltage_mv": null,
+        "v2_f_ghz": 3.681934,
+        "q16_round_err_ppm": null
+      }
+    ]
+  },
+  "voltage-states14": {
+    "domain": "GPU Quadrant 1 (GFX1 / 8 cores)",
+    "encoding": "hz",
+    "states": [
+      {
+        "state": 0,
+        "raw0": 0,
+        "freq_hz": 0,
+        "freq_mhz": 0.0,
+        "voltage_mv": 400,
+        "sram_voltage_mv": 790,
+        "v2_f_ghz": 0.0,
+        "q16_round_err_ppm": null
+      },
+      {
+        "state": 1,
+        "raw0": 388800000,
+        "freq_hz": 388800000,
+        "freq_mhz": 388.8,
+        "voltage_mv": 615,
+        "sram_voltage_mv": 790,
+        "v2_f_ghz": 0.147054,
+        "q16_round_err_ppm": null
+      },
+      {
+        "state": 2,
+        "raw0": 486000000,
+        "freq_hz": 486000000,
+        "freq_mhz": 486.0,
+        "voltage_mv": 637,
+        "sram_voltage_mv": 790,
+        "v2_f_ghz": 0.197204,
+        "q16_round_err_ppm": null
+      },
+      {
+        "state": 3,
+        "raw0": 648000000,
+        "freq_hz": 648000000,
+        "freq_mhz": 648.0,
+        "voltage_mv": 662,
+        "sram_voltage_mv": 790,
+        "v2_f_ghz": 0.283982,
+        "q16_round_err_ppm": null
+      },
+      {
+        "state": 4,
+        "raw0": 777600000,
+        "freq_hz": 777600000,
+        "freq_mhz": 777.6,
+        "voltage_mv": 706,
+        "sram_voltage_mv": 790,
+        "v2_f_ghz": 0.387584,
+        "q16_round_err_ppm": null
+      },
+      {
+        "state": 5,
+        "raw0": 972000000,
+        "freq_hz": 972000000,
+        "freq_mhz": 972.0,
+        "voltage_mv": 762,
+        "sram_voltage_mv": 790,
+        "v2_f_ghz": 0.564386,
+        "q16_round_err_ppm": null
+      },
+      {
+        "state": 6,
+        "raw0": 1296000000,
+        "freq_hz": 1296000000,
+        "freq_mhz": 1296.0,
+        "voltage_mv": 881,
+        "sram_voltage_mv": 881,
+        "v2_f_ghz": 1.005905,
+        "q16_round_err_ppm": null
+      }
+    ]
+  },
+  "voltage-states14-sram": {
+    "domain": "GPU Quadrant 1 SRAM",
+    "encoding": "hz",
+    "states": [
+      {
+        "state": 0,
+        "raw0": 0,
+        "freq_hz": 0,
+        "freq_mhz": 0.0,
+        "voltage_mv": 790,
+        "sram_voltage_mv": null,
+        "v2_f_ghz": 0.0,
+        "q16_round_err_ppm": null
+      },
+      {
+        "state": 1,
+        "raw0": 388800000,
+        "freq_hz": 388800000,
+        "freq_mhz": 388.8,
+        "voltage_mv": 790,
+        "sram_voltage_mv": null,
+        "v2_f_ghz": 0.24265,
+        "q16_round_err_ppm": null
+      },
+      {
+        "state": 2,
+        "raw0": 486000000,
+        "freq_hz": 486000000,
+        "freq_mhz": 486.0,
+        "voltage_mv": 790,
+        "sram_voltage_mv": null,
+        "v2_f_ghz": 0.303313,
+        "q16_round_err_ppm": null
+      },
+      {
+        "state": 3,
+        "raw0": 648000000,
+        "freq_hz": 648000000,
+        "freq_mhz": 648.0,
+        "voltage_mv": 790,
+        "sram_voltage_mv": null,
+        "v2_f_ghz": 0.404417,
+        "q16_round_err_ppm": null
+      },
+      {
+        "state": 4,
+        "raw0": 777600000,
+        "freq_hz": 777600000,
+        "freq_mhz": 777.6,
+        "voltage_mv": 790,
+        "sram_voltage_mv": null,
+        "v2_f_ghz": 0.4853,
+        "q16_round_err_ppm": null
+      },
+      {
+        "state": 5,
+        "raw0": 972000000,
+        "freq_hz": 972000000,
+        "freq_mhz": 972.0,
+        "voltage_mv": 790,
+        "sram_voltage_mv": null,
+        "v2_f_ghz": 0.606625,
+        "q16_round_err_ppm": null
+      },
+      {
+        "state": 6,
+        "raw0": 1296000000,
+        "freq_hz": 1296000000,
+        "freq_mhz": 1296.0,
+        "voltage_mv": 881,
+        "sram_voltage_mv": null,
+        "v2_f_ghz": 1.005905,
+        "q16_round_err_ppm": null
+      }
+    ]
+  },
+  "voltage-states15": {
+    "domain": "GPU Quadrant 2 (GFX2 / 8 cores)",
+    "encoding": "hz",
+    "states": [
+      {
+        "state": 0,
+        "raw0": 0,
+        "freq_hz": 0,
+        "freq_mhz": 0.0,
+        "voltage_mv": 400,
+        "sram_voltage_mv": 790,
+        "v2_f_ghz": 0.0,
+        "q16_round_err_ppm": null
+      },
+      {
+        "state": 1,
+        "raw0": 388800000,
+        "freq_hz": 388800000,
+        "freq_mhz": 388.8,
+        "voltage_mv": 618,
+        "sram_voltage_mv": 790,
+        "v2_f_ghz": 0.148492,
+        "q16_round_err_ppm": null
+      },
+      {
+        "state": 2,
+        "raw0": 486000000,
+        "freq_hz": 486000000,
+        "freq_mhz": 486.0,
+        "voltage_mv": 646,
+        "sram_voltage_mv": 790,
+        "v2_f_ghz": 0.202816,
+        "q16_round_err_ppm": null
+      },
+      {
+        "state": 3,
+        "raw0": 648000000,
+        "freq_hz": 648000000,
+        "freq_mhz": 648.0,
+        "voltage_mv": 678,
+        "sram_voltage_mv": 790,
+        "v2_f_ghz": 0.297875,
+        "q16_round_err_ppm": null
+      },
+      {
+        "state": 4,
+        "raw0": 777600000,
+        "freq_hz": 777600000,
+        "freq_mhz": 777.6,
+        "voltage_mv": 721,
+        "sram_voltage_mv": 790,
+        "v2_f_ghz": 0.404228,
+        "q16_round_err_ppm": null
+      },
+      {
+        "state": 5,
+        "raw0": 972000000,
+        "freq_hz": 972000000,
+        "freq_mhz": 972.0,
+        "voltage_mv": 778,
+        "sram_voltage_mv": 790,
+        "v2_f_ghz": 0.588336,
+        "q16_round_err_ppm": null
+      },
+      {
+        "state": 6,
+        "raw0": 1296000000,
+        "freq_hz": 1296000000,
+        "freq_mhz": 1296.0,
+        "voltage_mv": 893,
+        "sram_voltage_mv": 893,
+        "v2_f_ghz": 1.033494,
+        "q16_round_err_ppm": null
+      }
+    ]
+  },
+  "voltage-states15-sram": {
+    "domain": "GPU Quadrant 2 SRAM",
+    "encoding": "hz",
+    "states": [
+      {
+        "state": 0,
+        "raw0": 0,
+        "freq_hz": 0,
+        "freq_mhz": 0.0,
+        "voltage_mv": 790,
+        "sram_voltage_mv": null,
+        "v2_f_ghz": 0.0,
+        "q16_round_err_ppm": null
+      },
+      {
+        "state": 1,
+        "raw0": 388800000,
+        "freq_hz": 388800000,
+        "freq_mhz": 388.8,
+        "voltage_mv": 790,
+        "sram_voltage_mv": null,
+        "v2_f_ghz": 0.24265,
+        "q16_round_err_ppm": null
+      },
+      {
+        "state": 2,
+        "raw0": 486000000,
+        "freq_hz": 486000000,
+        "freq_mhz": 486.0,
+        "voltage_mv": 790,
+        "sram_voltage_mv": null,
+        "v2_f_ghz": 0.303313,
+        "q16_round_err_ppm": null
+      },
+      {
+        "state": 3,
+        "raw0": 648000000,
+        "freq_hz": 648000000,
+        "freq_mhz": 648.0,
+        "voltage_mv": 790,
+        "sram_voltage_mv": null,
+        "v2_f_ghz": 0.404417,
+        "q16_round_err_ppm": null
+      },
+      {
+        "state": 4,
+        "raw0": 777600000,
+        "freq_hz": 777600000,
+        "freq_mhz": 777.6,
+        "voltage_mv": 790,
+        "sram_voltage_mv": null,
+        "v2_f_ghz": 0.4853,
+        "q16_round_err_ppm": null
+      },
+      {
+        "state": 5,
+        "raw0": 972000000,
+        "freq_hz": 972000000,
+        "freq_mhz": 972.0,
+        "voltage_mv": 790,
+        "sram_voltage_mv": null,
+        "v2_f_ghz": 0.606625,
+        "q16_round_err_ppm": null
+      },
+      {
+        "state": 6,
+        "raw0": 1296000000,
+        "freq_hz": 1296000000,
+        "freq_mhz": 1296.0,
+        "voltage_mv": 893,
+        "sram_voltage_mv": null,
+        "v2_f_ghz": 1.033494,
+        "q16_round_err_ppm": null
+      }
+    ]
+  },
+  "voltage-states16": {
+    "domain": "GPU Quadrant 3 (GFX3 / 8 cores)",
+    "encoding": "hz",
+    "states": [
+      {
+        "state": 0,
+        "raw0": 0,
+        "freq_hz": 0,
+        "freq_mhz": 0.0,
+        "voltage_mv": 400,
+        "sram_voltage_mv": 790,
+        "v2_f_ghz": 0.0,
+        "q16_round_err_ppm": null
+      },
+      {
+        "state": 1,
+        "raw0": 388800000,
+        "freq_hz": 388800000,
+        "freq_mhz": 388.8,
+        "voltage_mv": 628,
+        "sram_voltage_mv": 790,
+        "v2_f_ghz": 0.153336,
+        "q16_round_err_ppm": null
+      },
+      {
+        "state": 2,
+        "raw0": 486000000,
+        "freq_hz": 486000000,
+        "freq_mhz": 486.0,
+        "voltage_mv": 643,
+        "sram_voltage_mv": 790,
+        "v2_f_ghz": 0.200936,
+        "q16_round_err_ppm": null
+      },
+      {
+        "state": 3,
+        "raw0": 648000000,
+        "freq_hz": 648000000,
+        "freq_mhz": 648.0,
+        "voltage_mv": 662,
+        "sram_voltage_mv": 790,
+        "v2_f_ghz": 0.283982,
+        "q16_round_err_ppm": null
+      },
+      {
+        "state": 4,
+        "raw0": 777600000,
+        "freq_hz": 777600000,
+        "freq_mhz": 777.6,
+        "voltage_mv": 706,
+        "sram_voltage_mv": 790,
+        "v2_f_ghz": 0.387584,
+        "q16_round_err_ppm": null
+      },
+      {
+        "state": 5,
+        "raw0": 972000000,
+        "freq_hz": 972000000,
+        "freq_mhz": 972.0,
+        "voltage_mv": 768,
+        "sram_voltage_mv": 790,
+        "v2_f_ghz": 0.573309,
+        "q16_round_err_ppm": null
+      },
+      {
+        "state": 6,
+        "raw0": 1296000000,
+        "freq_hz": 1296000000,
+        "freq_mhz": 1296.0,
+        "voltage_mv": 893,
+        "sram_voltage_mv": 893,
+        "v2_f_ghz": 1.033494,
+        "q16_round_err_ppm": null
+      }
+    ]
+  },
+  "voltage-states16-sram": {
+    "domain": "GPU Quadrant 3 SRAM",
+    "encoding": "hz",
+    "states": [
+      {
+        "state": 0,
+        "raw0": 0,
+        "freq_hz": 0,
+        "freq_mhz": 0.0,
+        "voltage_mv": 790,
+        "sram_voltage_mv": null,
+        "v2_f_ghz": 0.0,
+        "q16_round_err_ppm": null
+      },
+      {
+        "state": 1,
+        "raw0": 388800000,
+        "freq_hz": 388800000,
+        "freq_mhz": 388.8,
+        "voltage_mv": 790,
+        "sram_voltage_mv": null,
+        "v2_f_ghz": 0.24265,
+        "q16_round_err_ppm": null
+      },
+      {
+        "state": 2,
+        "raw0": 486000000,
+        "freq_hz": 486000000,
+        "freq_mhz": 486.0,
+        "voltage_mv": 790,
+        "sram_voltage_mv": null,
+        "v2_f_ghz": 0.303313,
+        "q16_round_err_ppm": null
+      },
+      {
+        "state": 3,
+        "raw0": 648000000,
+        "freq_hz": 648000000,
+        "freq_mhz": 648.0,
+        "voltage_mv": 790,
+        "sram_voltage_mv": null,
+        "v2_f_ghz": 0.404417,
+        "q16_round_err_ppm": null
+      },
+      {
+        "state": 4,
+        "raw0": 777600000,
+        "freq_hz": 777600000,
+        "freq_mhz": 777.6,
+        "voltage_mv": 790,
+        "sram_voltage_mv": null,
+        "v2_f_ghz": 0.4853,
+        "q16_round_err_ppm": null
+      },
+      {
+        "state": 5,
+        "raw0": 972000000,
+        "freq_hz": 972000000,
+        "freq_mhz": 972.0,
+        "voltage_mv": 790,
+        "sram_voltage_mv": null,
+        "v2_f_ghz": 0.606625,
+        "q16_round_err_ppm": null
+      },
+      {
+        "state": 6,
+        "raw0": 1296000000,
+        "freq_hz": 1296000000,
+        "freq_mhz": 1296.0,
+        "voltage_mv": 893,
+        "sram_voltage_mv": null,
+        "v2_f_ghz": 1.033494,
+        "q16_round_err_ppm": null
+      }
+    ]
+  },
+  "voltage-states30": {
+    "domain": "SOC/FAB Fixed Rail (vs30)",
+    "encoding": "hz",
+    "states": [
+      {
+        "state": 0,
+        "raw0": 0,
+        "freq_hz": 0,
+        "freq_mhz": 0.0,
+        "voltage_mv": 603,
+        "sram_voltage_mv": null,
+        "v2_f_ghz": 0.0,
+        "q16_round_err_ppm": null
+      }
+    ]
+  },
+  "voltage-states31": {
+    "domain": "AFR (Apple Fabric Ring)",
+    "encoding": "hz",
+    "states": [
+      {
+        "state": 0,
+        "raw0": 400000000,
+        "freq_hz": 400000000,
+        "freq_mhz": 400.0,
+        "voltage_mv": 618,
+        "sram_voltage_mv": null,
+        "v2_f_ghz": 0.15277,
+        "q16_round_err_ppm": null
+      },
+      {
+        "state": 1,
+        "raw0": 720000000,
+        "freq_hz": 720000000,
+        "freq_mhz": 720.0,
+        "voltage_mv": 693,
+        "sram_voltage_mv": null,
+        "v2_f_ghz": 0.345779,
+        "q16_round_err_ppm": null
+      },
+      {
+        "state": 2,
+        "raw0": 900000000,
+        "freq_hz": 900000000,
+        "freq_mhz": 900.0,
+        "voltage_mv": 746,
+        "sram_voltage_mv": null,
+        "v2_f_ghz": 0.500864,
+        "q16_round_err_ppm": null
+      }
+    ]
+  }
+}
